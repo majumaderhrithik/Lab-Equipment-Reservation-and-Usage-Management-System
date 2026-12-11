@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Lab Equipment Reservation System</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--bg:#f5f7fa;--card:#fff;--ink:#1f2937;--mut:#6b7280;--pri:#2563eb;--ok:#16a34a;--warn:#d97706;--bad:#dc2626;--line:#e5e7eb}
+*{box-sizing:border-box}body{margin:0;font:14px/1.45 system-ui,"Noto Sans CJK SC",sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#0f172a;color:#fff;padding:12px 24px;display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+header h1{font-size:17px;margin:0}header .st{margin-left:auto;display:flex;gap:16px;font-size:13px}
+header .st b{color:#93c5fd}
+nav{display:flex;gap:4px;padding:0 24px;background:#fff;border-bottom:1px solid var(--line)}
+nav button{border:0;background:none;padding:12px 16px;cursor:pointer;font-size:14px;color:var(--mut);border-bottom:2px solid transparent}
+nav button.on{color:var(--pri);border-color:var(--pri);font-weight:600}
+main{padding:20px 24px;max-width:1200px;margin:auto}.tab{display:none}.tab.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px;margin-bottom:16px}
+.card h3{margin:0 0 10px;font-size:15px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}th{color:var(--mut);font-weight:600;font-size:12px;text-transform:uppercase}
+input,select,button.b{font:inherit;padding:7px 10px;border:1px solid #d1d5db;border-radius:6px}
+button.b{background:var(--pri);color:#fff;border-color:var(--pri);cursor:pointer}button.b.g{background:#fff;color:var(--ink);border-color:#d1d5db}button.b.r{background:var(--bad);border-color:var(--bad)}button.b.s{padding:3px 8px;font-size:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:end}.row label{display:flex;flex-direction:column;font-size:12px;color:var(--mut);gap:3px}
+.tag{padding:2px 8px;border-radius:10px;font-size:12px;font-weight:600}
+.available,.booked,.resolved,.completed,.normal{background:#dcfce7;color:#166534}.maintenance,.open,.major,.abnormal,.cancelled{background:#fee2e2;color:#991b1b}
+.in_use,.in_progress,.minor{background:#fef3c7;color:#92400e}.retired{background:#e5e7eb;color:#374151}
+#msg{position:fixed;right:20px;bottom:20px;padding:10px 16px;border-radius:6px;color:#fff;display:none;z-index:9;max-width:420px}
+.chat{display:grid;grid-template-columns:2fr 1fr;gap:16px}.log{height:380px;overflow:auto;background:#f9fafb;border:1px solid var(--line);border-radius:8px;padding:10px}
+.m{margin:6px 0;padding:8px 12px;border-radius:10px;max-width:85%;white-space:pre-wrap}.m.u{background:#dbeafe;margin-left:auto}.m.a{background:#fff;border:1px solid var(--line)}
+.tr{font-size:12px;font-family:ui-monospace,monospace}.tr div{padding:5px 0;border-bottom:1px dashed var(--line)}.tr .e{color:var(--bad)}.sug button{margin:2px 4px 2px 0}
+.tl{display:flex;height:22px;background:#e5e7eb;border-radius:4px;overflow:hidden;position:relative;min-width:260px}.tl i{position:absolute;top:0;bottom:0;background:var(--pri);opacity:.85}
+</style></head><body>
+<div id="msg"></div>
+<header><h1>Lab Equipment Reservation System</h1>
+<label>Current user <input id="who" value="Alice" size="8" style="margin-left:6px"></label>
+<div class="st" id="stats"></div></header>
+<nav id="nav"></nav>
+<main>
+<section class="tab" id="t-equip"><div class="card"><h3>Equipment register</h3><table id="eq-t"></table></div>
+ <div class="card"><h3>Add equipment</h3><div class="row">
+ <label>Name<input id="e-name"></label><label>Category<input id="e-cat"></label><label>Location<input id="e-loc"></label>
+ <label>Max hours<input id="e-max" type="number" value="4" style="width:80px"></label>
+ <label>Open<input id="e-open" type="number" value="8" style="width:70px"></label><label>Close<input id="e-close" type="number" value="22" style="width:70px"></label>
+ <button class="b" onclick="addEq()">Add</button></div></div></section>
+<section class="tab" id="t-book"><div class="card"><h3>New reservation</h3><div class="row">
+ <label>Equipment<select id="b-eq"></select></label><label>Date<input id="b-date" type="date"></label>
+ <label>Start<input id="b-s" type="time" value="14:00"></label><label>End<input id="b-e" type="time" value="16:00"></label>
+ <label>Purpose<input id="b-p" size="22"></label><button class="b" onclick="book()">Reserve</button>
+ <button class="b g" onclick="showWin()">Show free time</button></div><div id="b-out" style="margin-top:12px"></div></div>
+ <div class="card"><h3>Reservations</h3><div class="row" style="margin-bottom:8px"><label>Filter date<input id="f-date" type="date" onchange="loadRes()"></label>
+ <button class="b g" onclick="document.getElementById('f-date').value='';loadRes()">All</button></div><table id="res-t"></table></div></section>
+<section class="tab" id="t-use"><div class="card"><h3>Usage records</h3><table id="use-t"></table></div></section>
+<section class="tab" id="t-rep"><div class="card"><h3>Repair requests</h3><table id="rep-t"></table></div>
+ <div class="card"><h3>Report a fault</h3><div class="row"><label>Equipment<select id="r-eq"></select></label>
+ <label>Severity<select id="r-sev"><option>minor</option><option>major</option></select></label>
+ <label>Description<input id="r-d" size="40"></label><button class="b" onclick="report()">Submit</button></div>
+ <p style="color:var(--mut);margin:8px 0 0">A major fault sets the equipment to maintenance automatically.</p></div></section>
+<section class="tab" id="t-ag"><div class="chat"><div class="card"><h3>Booking Agent</h3><div class="log" id="log"></div>
+ <div class="row" style="margin-top:8px"><input id="ag-in" style="flex:1" placeholder='e.g. "Book a PCR cycler tomorrow 14:00-16:00"' onkeydown="if(event.key==='Enter')ask()">
+ <button class="b" onclick="ask()">Send</button><button class="b g" onclick="newSess()">New chat</button></div>
+ <div class="sug" style="margin-top:8px"></div></div>
+ <div class="card"><h3>Tool-call trace</h3><div class="tr" id="trace">(no calls yet)</div></div></div></section>
+</main>
+<script src="/static/app.js"></script></body></html>

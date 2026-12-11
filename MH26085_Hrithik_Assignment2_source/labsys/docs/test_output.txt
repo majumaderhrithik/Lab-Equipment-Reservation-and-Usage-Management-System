@@ -1,0 +1,37 @@
+test_A01_direct_booking (__main__.AgentTests.test_A01_direct_booking) ... ok
+test_A02_followup_questions_multi_turn (__main__.AgentTests.test_A02_followup_questions_multi_turn) ... ok
+test_A03_conflict_then_choose_option (__main__.AgentTests.test_A03_conflict_then_choose_option) ... ok
+test_A04_generic_pcr_picks_free_unit (__main__.AgentTests.test_A04_generic_pcr_picks_free_unit) ... ok
+test_A05_unknown_equipment_asks (__main__.AgentTests.test_A05_unknown_equipment_asks) ... ok
+test_A06_repair_cascade (__main__.AgentTests.test_A06_repair_cascade) ... ok
+test_A07_cannot_cancel_others (__main__.AgentTests.test_A07_cannot_cancel_others) ... ok
+test_A08_past_time_refused (__main__.AgentTests.test_A08_past_time_refused) ... ok
+test_A09_maintenance_equipment_explained (__main__.AgentTests.test_A09_maintenance_equipment_explained) ... ok
+test_A10_availability_windows (__main__.AgentTests.test_A10_availability_windows) ... ok
+test_A11_decline_options_books_nothing (__main__.AgentTests.test_A11_decline_options_books_nothing) ... ok
+test_A12_exceed_limit_not_silently_changed (__main__.AgentTests.test_A12_exceed_limit_not_silently_changed) ... ok
+test_A13_missing_name_asks (__main__.AgentTests.test_A13_missing_name_asks) ... ok
+test_A14_agent_log_persisted (__main__.AgentTests.test_A14_agent_log_persisted) ... ok
+test_A15_my_reservations (__main__.AgentTests.test_A15_my_reservations) ... ok
+test_A16_generic_category_noun_tries_all_units (__main__.AgentTests.test_A16_generic_category_noun_tries_all_units) ... ok
+test_T01_book_free_slot (__main__.ServiceTests.test_T01_book_free_slot) ... ok
+test_T02_overlap_rejected (__main__.ServiceTests.test_T02_overlap_rejected) ... ok
+test_T03_adjacent_allowed (__main__.ServiceTests.test_T03_adjacent_allowed) ... ok
+test_T04_exceeds_max_hours (__main__.ServiceTests.test_T04_exceeds_max_hours) ... ok
+test_T05_outside_hours (__main__.ServiceTests.test_T05_outside_hours) ... ok
+test_T06_maintenance_rejected (__main__.ServiceTests.test_T06_maintenance_rejected) ... ok
+test_T07_cross_day_rejected (__main__.ServiceTests.test_T07_cross_day_rejected) ... ok
+test_T08_end_before_start (__main__.ServiceTests.test_T08_end_before_start) ... ok
+test_T09_cancel_permissions (__main__.ServiceTests.test_T09_cancel_permissions) ... ok
+test_T10_lifecycle_and_abnormal_return (__main__.ServiceTests.test_T10_lifecycle_and_abnormal_return) ... ok
+test_T11_major_repair_blocks_and_resolve_restores (__main__.ServiceTests.test_T11_major_repair_blocks_and_resolve_restores) ... ok
+test_T12_alternatives_ranking (__main__.ServiceTests.test_T12_alternatives_ranking) ... ok
+test_T13_persistence_across_restart (__main__.ServiceTests.test_T13_persistence_across_restart) ... ok
+test_T14_empty_user_rejected (__main__.ServiceTests.test_T14_empty_user_rejected) ... ok
+test_T15_alternatives_are_diverse_before_and_after (__main__.ServiceTests.test_T15_alternatives_are_diverse_before_and_after) ... ok
+test_T16_alternatives_for_broken_device_use_neighbour_unit (__main__.ServiceTests.test_T16_alternatives_for_broken_device_use_neighbour_unit) ... ok
+
+----------------------------------------------------------------------
+Ran 32 tests in 0.214s
+
+OK
